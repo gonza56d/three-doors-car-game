@@ -2,9 +2,13 @@
 Main module which contains app's only entrypoint.
 """
 
+from logging import getLogger
 
 from app.game import play_game
 from app.models import RunsResults
+
+
+logger = getLogger(__name__)
 
 
 def main(runs: int = 10_000) -> RunsResults:
@@ -16,6 +20,8 @@ def main(runs: int = 10_000) -> RunsResults:
     Returns:
         - RunsResults = Object containing information of the results.
     """
+    if runs < 1000:
+        logger.warning("Running this experiment with a small number of runs may lead to less accurate results.")
     results = RunsResults(runs)
     for _ in range(runs):
         won_changing = play_game(True)
