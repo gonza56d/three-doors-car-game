@@ -20,8 +20,8 @@ def main(runs: int = 10_000) -> RunsResults:
     for _ in range(runs):
         won_changing = play_game(True)
         won_keeping = play_game(False)
-        results.success_runs_when_changing_door += 1 if won_changing else 0
-        results.success_runs_when_keeping_door += 1 if won_keeping else 0
+        results.success_runs_when_changing_door += (1 if won_changing else 0)
+        results.success_runs_when_keeping_door += (1 if won_keeping else 0)
     return results
 
 

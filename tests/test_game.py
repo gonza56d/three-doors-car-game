@@ -10,5 +10,5 @@ def test_game_statistics():
     for _ in range(100):
         results.append(main())
 
-    assert all(65 <= result.success_rate_when_changing_door <= 67 for result in results)
-    assert all(32 <= result.success_rate_when_keeping_door <= 34 for result in results)
+    assert all([65 <= result.success_rate_when_changing_door <= 67 for result in results])
+    assert all([32 <= result.success_rate_when_keeping_door <= 34 for result in results])
